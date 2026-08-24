@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-color="green">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>K — Kukumber Messenger</title>
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="https://ltdfoto.ru/images/2026/08/22/image7467a87cb994e0f3.png" />
+<link rel="apple-touch-icon" href="https://ltdfoto.ru/images/2026/08/22/image7467a87cb994e0f3.png" />
+<meta name="theme-color" content="#0e1116" />
+<link rel="stylesheet" href="css/themes.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ================= AUTH ================= -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <img src="https://ltdfoto.ru/images/2026/08/22/image7467a87cb994e0f3.png" alt="K" />
+      <span>K</span>
+    </div>
+
+    <div class="auth-tabs">
+      <button id="tab-login" class="active">Войти</button>
+      <button id="tab-register">Регистрация</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="step-login" class="auth-step active">
+      <div class="field"><label>Email</label><input type="email" id="login-email" autocomplete="email" /></div>
+      <div class="field"><label>Пароль</label><input type="password" id="login-password" autocomplete="current-password" /></div>
+      <button class="btn-primary" id="btn-login">Войти</button>
+      <div class="auth-error" id="login-error"></div>
+      <a class="btn-link" id="link-forgot">Забыли пароль?</a>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="step-register" class="auth-step">
+      <div class="field"><label>Имя</label><input type="text" id="reg-name" /></div>
+      <div class="field"><label>@username</label><input type="text" id="reg-username" placeholder="ivan_petrov" /></div>
+      <div class="field"><label>Email</label><input type="email" id="reg-email" /></div>
+      <div class="field"><label>Пароль</label><input type="password" id="reg-password" /></div>
+      <button class="btn-primary" id="btn-register">Создать аккаунт</button>
+      <div class="auth-error" id="register-error"></div>
+    </div>
+
+    <!-- FORGOT PASSWORD -->
+    <div id="step-forgot" class="auth-step">
+      <p style="font-size:13px;color:var(--text-dim);margin-bottom:12px;">
+        Укажи email — пришлём ссылку для сброса пароля.
+      </p>
+      <div class="field"><label>Email</label><input type="email" id="forgot-email" /></div>
+      <button class="btn-primary" id="btn-forgot">Отправить</button>
+      <div class="auth-error" id="forgot-error"></div>
+      <a class="btn-link" id="link-back-login">← Назад ко входу</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app-screen" class="hidden">
+
+  <div class="sidebar">
+    <img class="sidebar-logo" src="https://ltdfoto.ru/images/2026/08/22/image7467a87cb994e0f3.png" alt="K" />
+    <img id="side-avatar" class="side-avatar" src="" alt="Профиль" />
+
+    <button class="side-tab active" data-tab="slices">
+      <img class="icon icon--lg" id="icon-tab-slices" src="" alt="Слайсы" />
+      <span class="side-tab-label">Slices</span>
+    </button>
+    <button class="side-tab" data-tab="chats">
+      <img class="icon icon--lg" id="icon-tab-chats" src="" alt="Чаты" />
+      <span class="side-tab-label">Чаты</span>
+      <span class="badge hidden" id="chats-badge">0</span>
+    </button>
+    <button class="side-tab" data-tab="profile">
+      <img class="icon icon--lg" id="icon-tab-profile" src="" alt="Профиль" />
+      <span class="side-tab-label">Профиль</span>
+    </button>
+
+    <div class="sidebar-spacer"></div>
+
+    <button class="side-tab" data-tab="settings">
+      <img class="icon icon--lg" id="icon-tab-settings" src="" alt="Настройки" />
+      <span class="side-tab-label">Настройки</span>
+    </button>
+  </div>
+
+  <div class="main-view">
+
+    <!-- ---- SLICES ---- -->
+    <div class="view active" id="view-slices">
+      <div class="slices-header">
+        <h1>Slices</h1>
+        <button class="icon-btn" id="btn-search-slices"><img class="icon" id="icon-search-slices" src="" alt="Поиск" /></button>
+      </div>
+      <div class="feed" id="feed-container">
+        <div class="empty-state">Лента пуста. Опубликуй первый слайс →</div>
+      </div>
+      <button class="fab" id="fab-new-post">+</button>
+    </div>
+
+    <!-- ---- CHATS ---- -->
+    <div class="view" id="view-chats">
+      <div class="chats-header">
+        <h1>Чаты</h1>
+        <button class="icon-btn" id="btn-new-chat">
+          <span style="font-size:22px;">+</span>
+        </button>
+      </div>
+      <div class="chats-list" id="chats-list">
+        <div class="empty-state">Пока нет чатов. Нажми + чтобы начать</div>
+      </div>
+    </div>
+
+    <!-- ---- PROFILE ---- -->
+    <div class="view" id="view-profile">
+      <div id="profile-content"></div>
+    </div>
+
+    <!-- ---- SETTINGS ---- -->
+    <div class="view" id="view-settings">
+      <div id="settings-content"></div>
+    </div>
+
+  </div>
+
+  <!-- comments overlay -->
+  <div id="comments-view"></div>
+
+  <!-- chat window overlay -->
+  <div id="chat-window"></div>
+
+  <!-- attach menu -->
+  <div class="attach-menu" id="attach-menu"></div>
+
+  <!-- context menu -->
+  <div class="ctx-backdrop" id="ctx-backdrop"></div>
+  <div class="ctx-menu hidden" id="ctx-menu"></div>
+
+  <!-- new post modal -->
+  <div class="modal-backdrop" id="modal-new-post">
+    <div class="modal" id="modal-new-post-body"></div>
+  </div>
+
+  <!-- new chat / group modal -->
+  <div class="modal-backdrop" id="modal-new-chat">
+    <div class="modal" id="modal-new-chat-body"></div>
+  </div>
+
+  <!-- generic confirm modal -->
+  <div class="modal-backdrop" id="modal-confirm">
+    <div class="modal" id="modal-confirm-body"></div>
+  </div>
+
+  <!-- toast -->
+  <div id="toast-root"></div>
+
+</div>
+
+<script type="module" src="js/main.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
